@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Eternal Clicker - Бесконечная Прокачка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #000428, #004e92, #000428);
+            padding: 20px;
+            color: white;
+        }
+        
+        .game-container {
+            background: rgba(0, 4, 40, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 0 80px rgba(0, 78, 146, 0.6);
+            text-align: center;
+            max-width: 1200px;
+            width: 100%;
+            border: 4px solid #004e92;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(0, 78, 146, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(72, 187, 120, 0.05) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            color: #fff;
+            margin-bottom: 30px;
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #00d2ff, #004e92, #ff6b6b, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(0,210,255,0.4);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        .main-game-area {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+        
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .score-container {
+            background: linear-gradient(135deg, rgba(0, 30, 60, 0.9), rgba(0, 50, 100, 0.9));
+            color: white;
+            padding: 35px;
+            border-radius: 25px;
+            border: 3px solid #00d2ff;
+            box-shadow: 0 0 50px rgba(0,210,255,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .score-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            animation: shimmer 4s infinite;
+        }
+        
+        @keyframes shimmer {
+            100% { left: 100%; }
+        }
+        
+        #score {
+            font-size: 6em;
+            font-weight: bold;
+            text-shadow: 0 0 40px #00d2ff;
+            background: linear-gradient(45deg, #00d2ff, #004e92, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 3px;
+            margin: 20px 0;
+        }
+        
+        .progress-container {
+            background: rgba(0, 0, 0, 0.3);
+            height: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 2px solid #004e92;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #004e92, #00d2ff);
+            width: 0%;
+            transition: width 1s ease;
+        }
+        
+        .click-power-container {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.25), rgba(255, 142, 83, 0.25));
+            padding: 25px;
+            border-radius: 20px;
+            border: 3px solid #ff6b6b;
+            backdrop-filter: blur(10px);
+        }
+        
+        .click-power {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-shadow: 0 0 20px rgba(255,107,107,0.8);
+        }
+        
+        #clickButton {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 15%, #00d2ff 30%, #004e92 50%, #9d50bb 70%, #ff6b6b 100%);
+            background-size: 500% 500%;
+            color: white;
+            border: none;
+            padding: 40px;
+            font-size: 2.5em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            font-weight: bold;
+            box-shadow: 0 0 100px rgba(255,107,107,0.7);
+            border: 8px solid white;
+            animation: pulse 3s infinite, gradientShift 15s ease infinite;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin: 0 auto;
+            display: block;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 0 100px rgba(255,107,107,0.7); 
+            }
+            50% { 
+                transform: scale(1.12); 
+                box-shadow: 0 0 150px rgba(255,107,107,1); 
+            }
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        #clickButton:hover {
+            animation: none;
+            transform: scale(1.2);
+            box-shadow: 0 0 200px rgba(255,107,107,1);
+        }
+        
+        #clickButton:active {
+            transform: scale(0.95);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, rgba(0, 78, 146, 0.2), rgba(0, 210, 255, 0.2));
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: #48bb78;
+            box-shadow: 0 10px 30px rgba(72,187,120,0.3);
+        }
+        
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #00d2ff;
+            text-shadow: 0 0 20px rgba(0,210,255,0.4);
+            font-family: 'Courier New', monospace;
+        }
+        
+        .stat-label {
+            font-size: 1.1em;
+            color: #a0aec0;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .promo-section {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(255, 165, 0, 0.25));
+            padding: 30px;
+            border-radius: 25px;
+            margin: 40px 0;
+            border: 3px solid #ffd700;
+            backdrop-filter: blur(10px);
+        }
+        
+        .promo-toggle {
+            background: linear-gradient(135deg, #9d50bb, #6e48aa);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .promo-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(157,80,187,0.5);
+        }
+        
+        .promo-input {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .promo-input input {
+            flex-grow: 1;
+            padding: 18px 30px;
+            border: 3px solid #ffa500;
+            border-radius: 40px;
+            font-size: 1.2em;
+            outline: none;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .promo-input button {
+            background: linear-gradient(135deg, #ffa500, #ff8c00);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .promo-input button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 30px rgba(255,165,0,0.8);
+        }
+        
+        .promo-list-container {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            border: 2px solid rgba(255,215,0,0.3);
+            display: none;
+        }
+        
+        .promo-list-container.active {
+            display: block;
+        }
+        
+        .promo-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+            text-align: left;
+        }
+        
+        .promo-item {
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(255,215,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .promo-item:hover {
+            transform: translateX(5px);
+            border-color: #48bb78;
+            background: rgba(72,187,120,0.1);
+        }
+        
+        .promo-code {
+            font-weight: bold;
+            color: #ffd700;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .promo-value {
+            color: #48bb78;
+            font-size: 0.9em;
+        }
+        
+        .promo-used {
+            opacity: 0.5;
+            text-decoration: line-through;
+        }
+        
+        .shop-container {
+            margin-top: 50px;
+        }
+        
+        .shop-tabs-container {
+            background: rgba(0, 30, 60, 0.8);
+            border-radius: 25px;
+            padding: 20px;
+            margin-bottom: 40px;
+            border: 3px solid #004e92;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .shop-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .shop-tab {
+            background: linear-gradient(135deg, rgba(0, 78, 146, 0.3), rgba(0, 210, 255, 0.3));
+            border: 3px solid transparent;
+            padding: 20px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            color: #a0aec0;
+            text-align: center;
+            font-size: 1.1em;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .shop-tab.active {
+            background: linear-gradient(135deg, #004e92, #00d2ff);
+            color: white;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 30px rgba(0,210,255,0.6);
+            transform: scale(1.05);
+        }
+        
+        .shop-tab:hover:not(.active) {
+            background: rgba(0, 78, 146, 0.5);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .shop-content {
+            background: rgba(0, 20, 40, 0.9);
+            border-radius: 25px;
+            padding: 40px;
+            border: 3px solid #00d2ff;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .shop-content::-webkit-scrollbar,
+        .promo-list-container::-webkit-scrollbar,
+        .shop-tabs-container::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        .shop-content::-webkit-scrollbar-track,
+        .promo-list-container::-webkit-scrollbar-track,
+        .shop-tabs-container::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+        }
+        
+        .shop-content::-webkit-scrollbar-thumb,
+        .promo-list-container::-webkit-scrollbar-thumb,
+        .shop-tabs-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #004e92, #00d2ff);
+            border-radius: 6px;
+        }
+        
+        .upgrades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .upgrade-card {
+            background: linear-gradient(135deg, rgba(0, 30, 60, 0.95), rgba(0, 50, 100, 0.95));
+            border-radius: 25px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .upgrade-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53, #00d2ff, #004e92);
+        }
+        
+        .upgrade-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            border-color: #00d2ff;
+            box-shadow: 0 20px 50px rgba(0,210,255,0.4);
+        }
+        
+        .upgrade-card.ultimate {
+            border: 4px solid #ffd700;
+            background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,165,0,0.2));
+            animation: ultimateGlow 2s infinite alternate;
+        }
+        
+        @keyframes ultimateGlow {
+            from { box-shadow: 0 0 40px rgba(255,215,0,0.7); }
+            to { box-shadow: 0 0 80px rgba(255,215,0,1); }
+        }
+        
+        .upgrade-card.eternal {
+            border: 4px solid #9d50bb;
+            background: linear-gradient(135deg, rgba(157,80,187,0.2), rgba(81,45,168,0.2));
+            animation: eternalGlow 1.5s infinite alternate;
+        }
+        
+        @keyframes eternalGlow {
+            from { box-shadow: 0 0 50px rgba(157,80,187,0.7); }
+            to { box-shadow: 0 0 100px rgba(157,80,187,1); }
+        }
+        
+        .upgrade-card.infinity {
+            border: 4px solid #00d2ff;
+            background: linear-gradient(135deg, rgba(0,210,255,0.2), rgba(0,78,146,0.2));
+            animation: infinityGlow 1s infinite alternate;
+        }
+        
+        @keyframes infinityGlow {
+            from { box-shadow: 0 0 60px rgba(0,210,255,0.7); }
+            to { box-shadow: 0 0 120px rgba(0,210,255,1); }
+        }
+        
+        .upgrade-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .upgrade-name {
+            font-weight: bold;
+            color: white;
+            font-size: 1.5em;
+            text-shadow: 0 0 15px rgba(255,255,255,0.4);
+        }
+        
+        .upgrade-rarity {
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .rarity-common { background: #48bb78; }
+        .rarity-rare { background: #4299e1; }
+        .rarity-epic { background: #9f7aea; }
+        .rarity-legendary { 
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            color: black;
+        }
+        .rarity-mythic { 
+            background: linear-gradient(135deg, #9d50bb, #6e48aa);
+            color: white;
+        }
+        .rarity-ultimate { 
+            background: linear-gradient(45deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff);
+            background-size: 400% 400%;
+            animation: ultimateGradient 3s ease infinite;
+            color: black;
+            font-weight: bold;
+        }
+        
+        @keyframes ultimateGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .upgrade-description {
+            color: #a0aec0;
+            margin-bottom: 25px;
+            min-height: 80px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .upgrade-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        
+        .upgrade-cost {
+            font-weight: bold;
+            color: #ff6b6b;
+            font-size: 1.4em;
+        }
+        
+        .upgrade-power {
+            font-weight: bold;
+            color: #48bb78;
+            font-size: 1.3em;
+        }
+        
+        .upgrade-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .upgrade-level {
+            color: #a0aec0;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        
+        .buy-button {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            min-width: 150px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .buy-button:hover:not(:disabled) {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(72,187,120,0.7);
+        }
+        
+        .buy-button:disabled {
+            background: #2d3748;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        
+        .buy-button.owned {
+            background: linear-gradient(135deg, #9d50bb, #6e48aa);
+        }
+        
+        .buy-button.max {
+            background: linear-gradient(135deg, #ecc94b, #d69e2e);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            background: linear-gradient(135deg, #004e92, #00d2ff);
+            color: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            z-index: 10000;
+            animation: slideIn 0.5s ease;
+            display: none;
+            max-width: 500px;
+            border: 4px solid #ff6b6b;
+            backdrop-filter: blur(10px);
+        }
+        
+        .notification.ultimate {
+            background: linear-gradient(45deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff);
+            background-size: 400% 400%;
+            animation: ultimateNotification 2s ease infinite, slideIn 0.5s ease;
+            color: black;
+            font-weight: bold;
+            border: 4px solid white;
+        }
+        
+        @keyframes ultimateNotification {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .prestige-section {
+            background: linear-gradient(135deg, rgba(157, 80, 187, 0.25), rgba(0, 210, 255, 0.25));
+            padding: 40px;
+            border-radius: 30px;
+            margin: 50px 0;
+            border: 4px solid #9d50bb;
+            backdrop-filter: blur(10px);
+        }
+        
+        .prestige-button {
+            background: linear-gradient(135deg, #9d50bb, #6e48aa);
+            color: white;
+            border: none;
+            padding: 25px 60px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .prestige-button:hover:not(:disabled) {
+            transform: scale(1.1);
+            box-shadow: 0 0 60px rgba(157,80,187,0.8);
+        }
+        
+        .prestige-button:disabled {
+            background: #2d3748;
+            color: #4a5568;
+            cursor: not-allowed;
+        }
+        
+        @media (max-width: 1200px) {
+            .main-game-area {
+                grid-template-columns: 1fr;
+            }
+            
+            .shop-tabs {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .promo-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .game-container {
+                padding: 30px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .upgrades-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .shop-tabs {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .promo-list {
+                grid-template-columns: 1fr;
+            }
+            
+            #clickButton {
+                width: 250px;
+                height: 250px;
+                font-size: 2em;
+            }
+            
+            #score {
+                font-size: 4em;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .game-container {
+                padding: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .shop-tabs {
+                grid-template-columns: 1fr;
+            }
+            
+            #clickButton {
+                width: 200px;
+                height: 200px;
+                font-size: 1.6em;
+            }
+            
+            #score {
+                font-size: 3em;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .promo-input {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>🌌 Eternal Clicker - Бесконечность</h1>
+        
+        <div class="main-game-area">
+            <div class="left-panel">
+                <div class="score-container">
+                    <div class="stat-label">ВСЕГО ОЧКОВ</div>
+                    <div id="score">0</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <div class="click-power">
+                        <div class="stat-label">СИЛА КЛИКА</div>
+                        <div id="clickPower">1 очко</div>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Кликов/сек</div>
+                        <div class="stat-value" id="cps">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Множитель</div>
+                        <div class="stat-value" id="multiplier">1x</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Х за клик</div>
+                        <div class="stat-value" id="perClick">0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <button id="clickButton">КЛИКАЙ!</button>
+                
+                <div class="promo-section">
+                    
+                    <div class="promo-list-container" id="promoListContainer">
+                        <div class="promo-list" id="promoList"></div>
+                    </div>
+                    
+                    <div class="promo-input">
+                        <input type="text" id="promoCode" placeholder="ВВЕДИТЕ ПРОМОКОД" maxlength="20">
+                        <button onclick="activatePromoCode()">АКТИВИРОВАТЬ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="shop-container">
+            <div class="shop-tabs-container">
+                <div class="shop-tabs">
+                    <button class="shop-tab active" onclick="switchTab('early')">⚡ НАЧАЛО (0-1K)</button>
+                    <button class="shop-tab" onclick="switchTab('mid')">🚀 РАЗВИТИЕ (1K-1M)</button>
+                    <button class="shop-tab" onclick="switchTab('late')">💎 ПРОГРЕСС (1M-1B)</button>
+                    <button class="shop-tab" onclick="switchTab('million')">👑 ЭЛИТА (1B-1T)</button>
+                    <button class="shop-tab" onclick="switchTab('billion')">🔥 МАСТЕР (1T-1Qa)</button>
+                    <button class="shop-tab" onclick="switchTab('trillion')">✨ ГРАНДМАСТЕР (1Qa-1Qi)</button>
+                    <button class="shop-tab" onclick="switchTab('quadrillion')">🌟 ЛЕГЕНДА (1Qi-1Sx)</button>
+                    <button class="shop-tab" onclick="switchTab('quintillion')">💫 МИФ (1Sx-1Sp)</button>
+                    <button class="shop-tab" onclick="switchTab('sextillion')">☄️ ЭПОХА (1Sp-1Oc)</button>
+                    <button class="shop-tab" onclick="switchTab('septillion')">🌌 ЭРА (1Oc-1No)</button>
+                    <button class="shop-tab" onclick="switchTab('octillion')">🌀 ВЕК (1No-1Dc)</button>
+                    <button class="shop-tab" onclick="switchTab('nonillion')">⚡ ТЫСЯЧЕЛЕТИЕ (1Dc-1Ud)</button>
+                    <button class="shop-tab" onclick="switchTab('decillion')">💎 МИЛЛИОН ЛЕТ (1Ud-1Dd)</button>
+                    <button class="shop-tab" onclick="switchTab('undecillion')">✨ МИЛЛИАРД ЛЕТ (1Dd-1Td)</button>
+                    <button class="shop-tab" onclick="switchTab('duodecillion')">🔥 ТРИЛЛИОН ЛЕТ (1Td-1Qad)</button>
+                    <button class="shop-tab" onclick="switchTab('tredecillion')">🌟 КВАДРИЛЛИОН ЛЕТ (1Qad-1Qid)</button>
+                    <button class="shop-tab" onclick="switchTab('quattuordecillion')">💫 КВИНТИЛЛИОН ЛЕТ (1Qid-1Sxd)</button>
+                    <button class="shop-tab" onclick="switchTab('quindecillion')">☄️ СЕКСТИЛЛИОН ЛЕТ (1Sxd-1Spd)</button>
+                    <button class="shop-tab" onclick="switchTab('sexdecillion')">🌌 СЕПТИЛЛИОН ЛЕТ (1Spd-1Ocd)</button>
+                    <button class="shop-tab" onclick="switchTab('septendecillion')">🌀 ОКТИЛЛИОН ЛЕТ (1Ocd-1Nod)</button>
+                    <button class="shop-tab" onclick="switchTab('octodecillion')">⚡ НОНИЛЛИОН ЛЕТ (1Nod-1Vg)</button>
+                    <button class="shop-tab" onclick="switchTab('novemdecillion')">💎 ДЕЦИЛЛИОН ЛЕТ (1Vg-1Ug)</button>
+                    <button class="shop-tab" onclick="switchTab('vigintillion')">✨ ВИГИНТИЛЛИОН (1Ug-1Tg)</button>
+                    <button class="shop-tab" onclick="switchTab('unvigintillion')">🔥 УНВИГИНТИЛЛИОН (1Tg-1Qag)</button>
+                    <button class="shop-tab" onclick="switchTab('duovigintillion')">🌟 ДУОВИГИНТИЛЛИОН (1Qag-1Qig)</button>
+                    <button class="shop-tab" onclick="switchTab('trevigintillion')">💫 ТРЕВИГИНТИЛЛИОН (1Qig-1Sxg)</button>
+                    <button class="shop-tab" onclick="switchTab('quattuorvigintillion')">☄️ КВАТУОРВИГИНТИЛЛИОН (1Sxg-1Spg)</button>
+                    <button class="shop-tab" onclick="switchTab('quinvigintillion')">🌌 КВИНВИГИНТИЛЛИОН (1Spg-1Ocg)</button>
+                    <button class="shop-tab" onclick="switchTab('sexvigintillion')">🌀 СЕКСВИГИНТИЛЛИОН (1Ocg-1Nog)</button>
+                    <button class="shop-tab" onclick="switchTab('septenvigintillion')">⚡ СЕПТЕНВИГИНТИЛЛИОН (1Nog-1Vc)</button>
+                    <button class="shop-tab" onclick="switchTab('octovigintillion')">💎 ОКТОВИГИНТИЛЛИОН (1Vc-1Uc)</button>
+                    <button class="shop-tab" onclick="switchTab('novemvigintillion')">✨ НОВЕМВИГИНТИЛЛИОН (1Uc-1Tc)</button>
+                    <button class="shop-tab" onclick="switchTab('trigintillion')">🔥 ТРИГИНТИЛЛИОН (1Tc-1Qac)</button>
+                    <button class="shop-tab" onclick="switchTab('googol')">🌟 ГУГОЛ (10¹⁰⁰)</button>
+                    <button class="shop-tab" onclick="switchTab('googolplex')">💫 ГУГОЛПЛЕКС (10¹⁰¹⁰⁰)</button>
+                    <button class="shop-tab" onclick="switchTab('ultimate')">🌌 УЛЬТИМАТИВНЫЕ</button>
+                    <button class="shop-tab" onclick="switchTab('eternal')">🌀 ВЕЧНЫЕ</button>
+                    <button class="shop-tab" onclick="switchTab('infinity')">∞ БЕСКОНЕЧНЫЕ</button>
+                </div>
+            </div>
+            
+            <div class="shop-content">
+                <div id="tab-early" class="shop-tab-content active">
+                    <div class="upgrades-grid" id="early-upgrades"></div>
+                </div>
+                <div id="tab-mid" class="shop-tab-content">
+                    <div class="upgrades-grid" id="mid-upgrades"></div>
+                </div>
+                <div id="tab-late" class="shop-tab-content">
+                    <div class="upgrades-grid" id="late-upgrades"></div>
+                </div>
+                <div id="tab-million" class="shop-tab-content">
+                    <div class="upgrades-grid" id="million-upgrades"></div>
+                </div>
+                <div id="tab-billion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="billion-upgrades"></div>
+                </div>
+                <div id="tab-trillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="trillion-upgrades"></div>
+                </div>
+                <div id="tab-quadrillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="quadrillion-upgrades"></div>
+                </div>
+                <div id="tab-quintillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="quintillion-upgrades"></div>
+                </div>
+                <div id="tab-sextillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="sextillion-upgrades"></div>
+                </div>
+                <div id="tab-septillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="septillion-upgrades"></div>
+                </div>
+                <div id="tab-octillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="octillion-upgrades"></div>
+                </div>
+                <div id="tab-nonillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="nonillion-upgrades"></div>
+                </div>
+                <div id="tab-decillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="decillion-upgrades"></div>
+                </div>
+                <div id="tab-undecillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="undecillion-upgrades"></div>
+                </div>
+                <div id="tab-duodecillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="duodecillion-upgrades"></div>
+                </div>
+                <div id="tab-tredecillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="tredecillion-upgrades"></div>
+                </div>
+                <div id="tab-quattuordecillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="quattuordecillion-upgrades"></div>
+                </div>
+                <div id="tab-quindecillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="quindecillion-upgrades"></div>
+                </div>
+                <div id="tab-sexdecillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="sexdecillion-upgrades"></div>
+                </div>
+                <div id="tab-septendecillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="septendecillion-upgrades"></div>
+                </div>
+                <div id="tab-octodecillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="octodecillion-upgrades"></div>
+                </div>
+                <div id="tab-novemdecillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="novemdecillion-upgrades"></div>
+                </div>
+                <div id="tab-vigintillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="vigintillion-upgrades"></div>
+                </div>
+                <div id="tab-unvigintillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="unvigintillion-upgrades"></div>
+                </div>
+                <div id="tab-duovigintillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="duovigintillion-upgrades"></div>
+                </div>
+                <div id="tab-trevigintillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="trevigintillion-upgrades"></div>
+                </div>
+                <div id="tab-quattuorvigintillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="quattuorvigintillion-upgrades"></div>
+                </div>
+                <div id="tab-quinvigintillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="quinvigintillion-upgrades"></div>
+                </div>
+                <div id="tab-sexvigintillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="sexvigintillion-upgrades"></div>
+                </div>
+                <div id="tab-septenvigintillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="septenvigintillion-upgrades"></div>
+                </div>
+                <div id="tab-octovigintillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="octovigintillion-upgrades"></div>
+                </div>
+                <div id="tab-novemvigintillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="novemvigintillion-upgrades"></div>
+                </div>
+                <div id="tab-trigintillion" class="shop-tab-content">
+                    <div class="upgrades-grid" id="trigintillion-upgrades"></div>
+                </div>
+                <div id="tab-googol" class="shop-tab-content">
+                    <div class="upgrades-grid" id="googol-upgrades"></div>
+                </div>
+                <div id="tab-googolplex" class="shop-tab-content">
+                    <div class="upgrades-grid" id="googolplex-upgrades"></div>
+                </div>
+                <div id="tab-ultimate" class="shop-tab-content">
+                    <div class="upgrades-grid" id="ultimate-upgrades"></div>
+                </div>
+                <div id="tab-eternal" class="shop-tab-content">
+                    <div class="upgrades-grid" id="eternal-upgrades"></div>
+                </div>
+                <div id="tab-infinity" class="shop-tab-content">
+                    <div class="upgrades-grid" id="infinity-upgrades"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="prestige-section">
+            <h3>🌀 ВЕЧНЫЙ ПРЕСТИЖ</h3>
+            <p>Сбросьте всю прогрессию за вечные мультипликаторы!</p>
+            <p>Требуется: <span id="prestigeRequirement">1,000,000,000,000,000,000,000</span> очков</p>
+            <p>Бонус престижа: <span id="prestigeBonus">x1</span> ко всему</p>
+            <p>Уровень престижа: <span id="prestigeLevel">0</span></p>
+            <button class="prestige-button" onclick="prestige()" id="prestigeButton" disabled>
+                ВЕЧНЫЙ ПРЕСТИЖ
+            </button>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <div id="notificationMessage"></div>
+    </div>
+
+    <script>
+        // Игровые переменные
+        let score = 0;
+        let totalClicks = 0;
+        let multiplier = 1;
+        let cps = 0;
+        let time = 0;
+        let prestigeLevel = 0;
+        let prestigeBonus = 1;
+        let perClickPower = 0;
+        let baseClickValue = 1;
+        let usedPromoCodes = [];
+        
+        // Временные бонусы
+        let temporaryMultiplier = 1;
+        let temporaryMultiplierEndTime = 0;
+        
+        // Текущий этап прогрессии
+        let currentStage = 0;
+        const stages = [
+            { name: "Новичок", maxScore: 1e3 },
+            { name: "Ученик", maxScore: 1e6 },
+            { name: "Мастер", maxScore: 1e9 },
+            { name: "Эксперт", maxScore: 1e12 },
+            { name: "Легенда", maxScore: 1e15 },
+            { name: "Мифический", maxScore: 1e18 },
+            { name: "Божественный", maxScore: 1e21 },
+            { name: "Космический", maxScore: 1e24 },
+            { name: "Галактический", maxScore: 1e27 },
+            { name: "Вселенский", maxScore: 1e30 },
+            { name: "Мультивселенский", maxScore: 1e33 },
+            { name: "Вечный", maxScore: 1e36 },
+            { name: "Бесконечный", maxScore: 1e39 },
+            { name: "Абсолютный", maxScore: 1e42 },
+            { name: "Предельный", maxScore: 1e45 },
+            { name: "Трансцендентный", maxScore: 1e48 },
+            { name: "Имманентный", maxScore: 1e51 },
+            { name: "Омега", maxScore: 1e54 },
+            { name: "Альфа-Омега", maxScore: 1e57 },
+            { name: "Первопричина", maxScore: 1e60 },
+            { name: "Абсолютная Бесконечность", maxScore: 1e63 },
+            { name: "Абсолютный Нуль", maxScore: 1e66 },
+            { name: "Сингулярность", maxScore: 1e69 },
+            { name: "Мультивселенная", maxScore: 1e72 },
+            { name: "Метавселенная", maxScore: 1e75 },
+            { name: "Гипервселенная", maxScore: 1e78 },
+            { name: "Омнивселенная", maxScore: 1e81 },
+            { name: "Панкосмос", maxScore: 1e84 },
+            { name: "Метафизический", maxScore: 1e87 },
+            { name: "Трансфинитный", maxScore: 1e90 },
+            { name: "Непостижимый", maxScore: 1e93 },
+            { name: "Невыразимый", maxScore: 1e96 },
+            { name: "Неописуемый", maxScore: 1e99 },
+            { name: "Гугол", maxScore: 1e100 },
+            { name: "Гуголплекс", maxScore: 1e10100 },
+            { name: "Бесконечность ♾️", maxScore: Infinity }
+        ];
+        
+        // ВСЕ 65 ПРОМОКОДОВ
+        const promoCodes = {
+            // НОВИЧОК (ранняя игра)
+            'START100': { value: 100, used: false, name: "Стартовый бонус" },
+            'FIRST1K': { value: 1000, used: false, name: "Первая тысяча" },
+            'BEGINNER': { value: 5000, used: false, name: "Новичок" },
+            'CLICKER': { value: 10000, used: false, name: "Кликер" },
+            'EARLYBIRD': { value: 25000, used: false, name: "Ранняя пташка" },
+            
+            // РАЗВИТИЕ (средняя игра)
+            'MIDGAME': { value: 100000, used: false, name: "Середина игры" },
+            'PROGRESS': { value: 500000, used: false, name: "Прогресс" },
+            'UPGRADE': { value: 1000000, used: false, name: "Улучшение" },
+            'BOOSTER': { value: 5000000, used: false, name: "Бустер" },
+            'ACCELERATE': { value: 10000000, used: false, name: "Ускорение" },
+            
+            // ПРОГРЕСС (поздняя игра)
+            'LATEGAME': { value: 100000000, used: false, name: "Поздняя игра" },
+            'MASTER': { value: 500000000, used: false, name: "Мастер" },
+            'EXPERT': { value: 1000000000, used: false, name: "Эксперт" },
+            'LEGEND': { value: 5000000000, used: false, name: "Легенда" },
+            'MYTHIC': { value: 10000000000, used: false, name: "Мифический" },
+            
+            // ЭЛИТА (миллиарды)
+            'BILLION': { value: 100000000000, used: false, name: "Миллиардер" },
+            'RICH': { value: 500000000000, used: false, name: "Богач" },
+            'WEALTH': { value: 1000000000000, used: false, name: "Богатство" },
+            'FORTUNE': { value: 5000000000000, used: false, name: "Фортуна" },
+            'TREASURE': { value: 10000000000000, used: false, name: "Сокровище" },
+            
+            // МАСТЕР (триллионы)
+            'TRILLION': { value: 100000000000000, used: false, name: "Триллионер" },
+            'POWER': { value: 500000000000000, used: false, name: "Сила" },
+            'STRENGTH': { value: 1000000000000000, used: false, name: "Мощь" },
+            'MIGHT': { value: 5000000000000000, used: false, name: "Могущество" },
+            'FORCE': { value: 10000000000000000, used: false, name: "Сила воли" },
+            
+            // ГРАНДМАСТЕР (квадриллионы)
+            'QUADRILLION': { value: 1e17, used: false, name: "Квадриллионер" },
+            'COSMIC': { value: 5e17, used: false, name: "Космический" },
+            'STAR': { value: 1e18, used: false, name: "Звездный" },
+            'GALAXY': { value: 5e18, used: false, name: "Галактический" },
+            'UNIVERSE': { value: 1e19, used: false, name: "Вселенский" },
+            
+            // МИФ (квинтиллионы)
+            'QUINTILLION': { value: 1e20, used: false, name: "Квинтиллионер" },
+            'DIVINE': { value: 5e20, used: false, name: "Божественный" },
+            'GODLY': { value: 1e21, used: false, name: "Богоподобный" },
+            'CELESTIAL': { value: 5e21, used: false, name: "Небесный" },
+            'HEAVENLY': { value: 1e22, used: false, name: "Райский" },
+            
+            // ЭПОХА (секстиллионы)
+            'SEXTILLION': { value: 1e23, used: false, name: "Секстиллионер" },
+            'ETERNITY': { value: 5e23, used: false, name: "Вечность" },
+            'TIMELESS': { value: 1e24, used: false, name: "Вневременной" },
+            'IMMORTAL': { value: 5e24, used: false, name: "Бессмертный" },
+            'AGELESS': { value: 1e25, used: false, name: "Нетленный" },
+            
+            // ЭРА (септиллионы)
+            'SEPTILLION': { value: 1e26, used: false, name: "Септиллионер" },
+            'INFINITY': { value: 5e26, used: false, name: "Бесконечность" },
+            'ENDLESS': { value: 1e27, used: false, name: "Бескрайний" },
+            'BOUNDLESS': { value: 5e27, used: false, name: "Безграничный" },
+            'LIMITLESS': { value: 1e28, used: false, name: "Неограниченный" },
+            
+            // ВЕК (октиллионы)
+            'OCTILLION': { value: 1e29, used: false, name: "Октиллионер" },
+            'ULTIMATE': { value: 5e29, used: false, name: "Ультимативный" },
+            'ABSOLUTE': { value: 1e30, used: false, name: "Абсолютный" },
+            'SUPREME': { value: 5e30, used: false, name: "Верховный" },
+            'PERFECT': { value: 1e31, used: false, name: "Совершенный" },
+            
+            // ТЫСЯЧЕЛЕТИЕ (нониллионы)
+            'NONILLION': { value: 1e32, used: false, name: "Нонииллионер" },
+            'OMEGA': { value: 5e32, used: false, name: "Омега" },
+            'ALPHA': { value: 1e33, used: false, name: "Альфа" },
+            'FINAL': { value: 5e33, used: false, name: "Финальный" },
+            'ULTIMATUM': { value: 1e34, used: false, name: "Ультиматум" },
+            
+            // ВЕЧНЫЕ (дециллионы и выше)
+            'DECILLION': { value: 1e35, used: false, name: "Дециллионер" },
+            'GOOGOL': { value: 1e37, used: false, name: "Гугол" },
+            'GOOGOLPLEX': { value: 1e10100, used: false, name: "Гуголплекс" },
+            'TRANSCEND': { value: 1e39, used: false, name: "Трансцендентный" },
+            'ETERNALKING': { value: 1e40, used: false, name: "Вечный король" },
+            
+            // СПЕЦИАЛЬНЫЕ
+            'SECRETBONUS': { value: 777777777, used: false, name: "Секретный бонус" },
+            'LUCKY7': { value: 7777777, used: false, name: "Счастливая семерка" },
+            'GOLDENRATIO': { value: 1618033988, used: false, name: "Золотое сечение" },
+            'PI': { value: 3141592653, used: false, name: "Число Пи" },
+            'EULER': { value: 2718281828, used: false, name: "Число Эйлера" },
+            
+            // ВЕЧНЫЕ (оригинальные)
+            'ETERNAL': { value: 1e12, used: false, name: "Вечный" }
+        };
+        
+        // DOM элементы
+        const scoreElement = document.getElementById('score');
+        const progressBar = document.getElementById('progressBar');
+        const clickButton = document.getElementById('clickButton');
+        const cpsElement = document.getElementById('cps');
+        const multiplierElement = document.getElementById('multiplier');
+        const perClickElement = document.getElementById('perClick');
+        const clickPowerElement = document.getElementById('clickPower');
+        const notification = document.getElementById('notification');
+        const notificationMessage = document.getElementById('notificationMessage');
+        const prestigeButton = document.getElementById('prestigeButton');
+        const prestigeRequirement = document.getElementById('prestigeRequirement');
+        const prestigeBonusElement = document.getElementById('prestigeBonus');
+        const prestigeLevelElement = document.getElementById('prestigeLevel');
+        const promoListContainer = document.getElementById('promoListContainer');
+        const promoListElement = document.getElementById('promoList');
+        
+        // Генерация улучшений
+        function generateUpgrades() {
+            const upgrades = {};
+            
+            upgrades.early = [
+                { id: 'click1', name: 'Деревянный палец', description: 'Базовое улучшение клика', 
+                  cost: 100, type: 'click', value: 1, maxLevel: 5, level: 0, rarity: 'common' },
+                { id: 'auto1', name: 'Муравей-помощник', description: 'Самый слабый автокликер', 
+                  cost: 500, type: 'cps', value: 0.1, maxLevel: 3, level: 0, rarity: 'common' }
+            ];
+            
+            upgrades.mid = [
+                { id: 'click2', name: 'Железный палец', description: 'Улучшает базовый клик', 
+                  cost: 1e4, type: 'click', value: 5, maxLevel: 10, level: 0, rarity: 'rare' },
+                { id: 'auto2', name: 'Механический кликер', description: 'Автоматические клики', 
+                  cost: 5e4, type: 'cps', value: 1, maxLevel: 8, level: 0, rarity: 'rare' }
+            ];
+            
+            upgrades.late = [
+                { id: 'click3', name: 'Стальной молот', description: 'Мощный удар по кнопке', 
+                  cost: 1e6, type: 'click', value: 50, maxLevel: 15, level: 0, rarity: 'epic' },
+                { id: 'auto3', name: 'Электронный робот', description: 'Быстрые автоматические клики', 
+                  cost: 5e6, type: 'cps', value: 10, maxLevel: 12, level: 0, rarity: 'epic' }
+            ];
+            
+            upgrades.million = [
+                { id: 'click4', name: 'Титановый удар', description: 'Космическая сила клика', 
+                  cost: 1e9, type: 'click', value: 500, maxLevel: 20, level: 0, rarity: 'legendary' },
+                { id: 'auto4', name: 'Квантовый процессор', description: 'Нано-клики', 
+                  cost: 5e9, type: 'cps', value: 100, maxLevel: 15, level: 0, rarity: 'legendary' }
+            ];
+            
+            upgrades.billion = [
+                { id: 'click5', name: 'Плазменная кувалда', description: 'Плазменные удары', 
+                  cost: 1e12, type: 'click', value: 5000, maxLevel: 25, level: 0, rarity: 'mythic' },
+                { id: 'auto5', name: 'Черная дыра', description: 'Поглощает пространство-время', 
+                  cost: 5e12, type: 'cps', value: 1000, maxLevel: 20, level: 0, rarity: 'mythic' }
+            ];
+            
+            const categories = [
+                { key: 'trillion', name: 'Триллионы', base: 1e15, multiplier: 1e3 },
+                { key: 'quadrillion', name: 'Квадриллионы', base: 1e18, multiplier: 1e4 },
+                { key: 'quintillion', name: 'Квинтиллионы', base: 1e21, multiplier: 1e5 },
+                { key: 'sextillion', name: 'Секстиллионы', base: 1e24, multiplier: 1e6 },
+                { key: 'septillion', name: 'Септиллионы', base: 1e27, multiplier: 1e7 },
+                { key: 'octillion', name: 'Октиллионы', base: 1e30, multiplier: 1e8 },
+                { key: 'nonillion', name: 'Нонииллионы', base: 1e33, multiplier: 1e9 },
+                { key: 'decillion', name: 'Дециллионы', base: 1e36, multiplier: 1e10 },
+                { key: 'undecillion', name: 'Ундециллионы', base: 1e39, multiplier: 1e11 },
+                { key: 'duodecillion', name: 'Дуодециллионы', base: 1e42, multiplier: 1e12 },
+                { key: 'tredecillion', name: 'Тредециллионы', base: 1e45, multiplier: 1e13 },
+                { key: 'quattuordecillion', name: 'Кваттуордециллионы', base: 1e48, multiplier: 1e14 },
+                { key: 'quindecillion', name: 'Квиндециллионы', base: 1e51, multiplier: 1e15 },
+                { key: 'sexdecillion', name: 'Сексдециллионы', base: 1e54, multiplier: 1e16 },
+                { key: 'septendecillion', name: 'Септендециллионы', base: 1e57, multiplier: 1e17 },
+                { key: 'octodecillion', name: 'Октодециллионы', base: 1e60, multiplier: 1e18 },
+                { key: 'novemdecillion', name: 'Новемдециллионы', base: 1e63, multiplier: 1e19 },
+                { key: 'vigintillion', name: 'Вигинтиллионы', base: 1e66, multiplier: 1e20 },
+                { key: 'unvigintillion', name: 'Унвигинтиллионы', base: 1e69, multiplier: 1e21 },
+                { key: 'duovigintillion', name: 'Дуовигинтиллионы', base: 1e72, multiplier: 1e22 },
+                { key: 'trevigintillion', name: 'Тревигинтиллионы', base: 1e75, multiplier: 1e23 },
+                { key: 'quattuorvigintillion', name: 'Кваттуорвигинтиллионы', base: 1e78, multiplier: 1e24 },
+                { key: 'quinvigintillion', name: 'Квинвигинтиллионы', base: 1e81, multiplier: 1e25 },
+                { key: 'sexvigintillion', name: 'Сексвигинтиллионы', base: 1e84, multiplier: 1e26 },
+                { key: 'septenvigintillion', name: 'Септенвигинтиллионы', base: 1e87, multiplier: 1e27 },
+                { key: 'octovigintillion', name: 'Октовигинтиллионы', base: 1e90, multiplier: 1e28 },
+                { key: 'novemvigintillion', name: 'Новемвигинтиллионы', base: 1e93, multiplier: 1e29 },
+                { key: 'trigintillion', name: 'Тригинтиллионы', base: 1e96, multiplier: 1e30 }
+            ];
+            
+            categories.forEach((cat, index) => {
+                const valueMultiplier = Math.pow(10, index + 12);
+                upgrades[cat.key] = [
+                    {
+                        id: `click_${cat.key}`,
+                        name: `${cat.name.split(' ')[0]} Кулак`,
+                        description: `Мощь ${cat.name.toLowerCase()}`,
+                        cost: cat.base,
+                        type: 'click',
+                        value: valueMultiplier,
+                        maxLevel: Math.max(5, 30 - index),
+                        level: 0,
+                        rarity: index < 5 ? 'legendary' : 'mythic'
+                    },
+                    {
+                        id: `auto_${cat.key}`,
+                        name: `${cat.name.split(' ')[0]} Реактор`,
+                        description: `Генерация ${cat.name.toLowerCase()}`,
+                        cost: cat.base * 2,
+                        type: 'cps',
+                        value: valueMultiplier / 10,
+                        maxLevel: Math.max(3, 25 - index),
+                        level: 0,
+                        rarity: index < 5 ? 'legendary' : 'mythic'
+                    }
+                ];
+            });
+            
+            upgrades.googol = [
+                { id: 'googol_click', name: 'ГУГОЛ-Кулак', description: 'Сила числа 10¹⁰⁰', 
+                  cost: 1e100, type: 'click', value: 1e50, maxLevel: 3, level: 0, rarity: 'ultimate' },
+                { id: 'googol_auto', name: 'ГУГОЛ-Реактор', description: 'Генерация гугола', 
+                  cost: 2e100, type: 'cps', value: 1e40, maxLevel: 2, level: 0, rarity: 'ultimate' }
+            ];
+            
+            upgrades.googolplex = [
+                { id: 'googolplex_click', name: 'ГУГОЛПЛЕКС-Удар', description: 'Мощь 10¹⁰¹⁰⁰', 
+                  cost: 1e10100, type: 'click', value: 1e5000, maxLevel: 1, level: 0, rarity: 'ultimate' },
+                { id: 'googolplex_auto', name: 'ГУГОЛПЛЕКС-Ядро', description: 'Создание реальностей', 
+                  cost: 2e10100, type: 'cps', value: 1e4000, maxLevel: 1, level: 0, rarity: 'ultimate' }
+            ];
+            
+            upgrades.ultimate = [
+                { id: 'ult1', name: 'АБСОЛЮТНЫЙ КЛИК', description: 'Клик дает 25% от всех очков', 
+                  cost: 1e200, type: 'percentage', value: 0.25, maxLevel: 1, level: 0, rarity: 'ultimate' },
+                { id: 'ult2', name: 'ВЕЧНЫЙ ДВИГАТЕЛЬ', description: 'Увеличивает всё в 10 раз каждую секунду', 
+                  cost: 1e300, type: 'exponential', value: 10, maxLevel: 1, level: 0, rarity: 'ultimate' },
+                { id: 'ult3', name: 'СИНГУЛЯРНОСТЬ', description: 'Создает вселенные из ничего', 
+                  cost: 1e400, type: 'universe', value: 1e100, maxLevel: 1, level: 0, rarity: 'ultimate' }
+            ];
+            
+            upgrades.eternal = [
+                { id: 'et1', name: 'БЕСКОНЕЧНЫЙ ЦИКЛ', description: 'Циклическое увеличение бесконечности', 
+                  cost: 1e500, type: 'infinity_loop', value: 1e10, maxLevel: 1, level: 0, rarity: 'eternal' },
+                { id: 'et2', name: 'ПЕРВОПРИЧИНА', description: 'Станьте причиной всего сущего', 
+                  cost: 1e600, type: 'first_cause', value: 1e20, maxLevel: 1, level: 0, rarity: 'eternal' },
+                { id: 'et3', name: 'ТРАНСФИНИТНОСТЬ', description: 'Превышение всех пределов', 
+                  cost: 1e700, type: 'transfinite', value: 1e30, maxLevel: 1, level: 0, rarity: 'eternal' }
+            ];
+            
+            upgrades.infinity = [
+                { id: 'inf1', name: 'АБСОЛЮТНАЯ БЕСКОНЕЧНОСТЬ', description: '∞', 
+                  cost: Infinity, type: 'absolute_infinity', value: Infinity, maxLevel: 1, level: 0, rarity: 'infinity' },
+                { id: 'inf2', name: 'ОМЕГА-ПУНКТ', description: 'Конечная точка всего развития', 
+                  cost: 1e1000, type: 'omega_point', value: 1e100, maxLevel: 1, level: 0, rarity: 'infinity' },
+                { id: 'inf3', name: 'НЕПОСТИЖИМОЕ', description: 'За пределами понимания', 
+                  cost: 1e10000, type: 'incomprehensible', value: 1e1000, maxLevel: 1, level: 0, rarity: 'infinity' },
+                { id: 'inf4', name: 'БЕСКОНЕЧНОСТЬ ♾️', description: 'Истинная бесконечность', 
+                  cost: 1e100000, type: 'true_infinity', value: 1e10000, maxLevel: 1, level: 0, rarity: 'infinity' }
+            ];
+            
+            return upgrades;
+        }
+        
+        const upgrades = generateUpgrades();
+        
+        // Форматирование чисел
+        function formatNumber(num) {
+            if (!isFinite(num)) return '∞';
+            if (num >= 1e100000) return '10¹⁰⁰⁰⁰⁰';
+            if (num >= 1e10000) return '10¹⁰⁰⁰⁰';
+            if (num >= 1e1000) return '10¹⁰⁰⁰';
+            if (num >= 1e100) return '10¹⁰⁰';
+            if (num >= 1e99) return (num / 1e99).toFixed(3) + ' Dc';
+            if (num >= 1e96) return (num / 1e96).toFixed(3) + ' Nv';
+            if (num >= 1e93) return (num / 1e93).toFixed(3) + ' Ot';
+            if (num >= 1e90) return (num / 1e90).toFixed(3) + ' Qv';
+            if (num >= 1e87) return (num / 1e87).toFixed(3) + ' Sx';
+            if (num >= 1e84) return (num / 1e84).toFixed(3) + ' Qt';
+            if (num >= 1e81) return (num / 1e81).toFixed(3) + ' Qq';
+            if (num >= 1e78) return (num / 1e78).toFixed(3) + ' Tv';
+            if (num >= 1e75) return (num / 1e75).toFixed(3) + ' Du';
+            if (num >= 1e72) return (num / 1e72).toFixed(3) + ' Un';
+            if (num >= 1e69) return (num / 1e69).toFixed(3) + ' Vg';
+            if (num >= 1e66) return (num / 1e66).toFixed(3) + ' Nn';
+            if (num >= 1e63) return (num / 1e63).toFixed(3) + ' Od';
+            if (num >= 1e60) return (num / 1e60).toFixed(3) + ' Sd';
+            if (num >= 1e57) return (num / 1e57).toFixed(3) + ' Qd';
+            if (num >= 1e54) return (num / 1e54).toFixed(3) + ' Td';
+            if (num >= 1e51) return (num / 1e51).toFixed(3) + ' Qu';
+            if (num >= 1e48) return (num / 1e48).toFixed(3) + ' Sx';
+            if (num >= 1e45) return (num / 1e45).toFixed(3) + ' Qa';
+            if (num >= 1e42) return (num / 1e42).toFixed(3) + ' T';
+            if (num >= 1e39) return (num / 1e39).toFixed(3) + ' D';
+            if (num >= 1e36) return (num / 1e36).toFixed(3) + ' U';
+            if (num >= 1e33) return (num / 1e33).toFixed(3) + ' D';
+            if (num >= 1e30) return (num / 1e30).toFixed(3) + ' N';
+            if (num >= 1e27) return (num / 1e27).toFixed(3) + ' O';
+            if (num >= 1e24) return (num / 1e24).toFixed(3) + ' S';
+            if (num >= 1e21) return (num / 1e21).toFixed(3) + ' S';
+            if (num >= 1e18) return (num / 1e18).toFixed(3) + ' Q';
+            if (num >= 1e15) return (num / 1e15).toFixed(3) + ' Q';
+            if (num >= 1e12) return (num / 1e12).toFixed(3) + ' T';
+            if (num >= 1e9) return (num / 1e9).toFixed(3) + ' B';
+            if (num >= 1e6) return (num / 1e6).toFixed(3) + ' M';
+            if (num >= 1e3) return (num / 1e3).toFixed(3) + ' K';
+            return num.toFixed(2);
+        }
+        
+        // Обновление этапа
+        function updateStage() {
+            for (let i = stages.length - 1; i >= 0; i--) {
+                if (score >= stages[i].maxScore) {
+                    if (i > currentStage) {
+                        currentStage = i;
+                        showNotification(`🎉 Новый этап: ${stages[i].name}!`, 'ultimate');
+                    }
+                    const progress = Math.min(100, (score / stages[i].maxScore) * 100);
+                    progressBar.style.width = `${progress}%`;
+                    return stages[i].name;
+                }
+            }
+            return stages[0].name;
+        }
+        
+        // Показать уведомление
+        function showNotification(message, type = 'normal') {
+            notificationMessage.textContent = message;
+            notification.className = 'notification';
+            if (type === 'ultimate') {
+                notification.classList.add('ultimate');
+            }
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Обновление списка промокодов
+        function updatePromoList() {
+            promoListElement.innerHTML = '';
+            
+            let promoCount = 0;
+            let usedCount = 0;
+            
+            for (const [code, data] of Object.entries(promoCodes)) {
+                promoCount++;
+                const isUsed = usedPromoCodes.includes(code);
+                if (isUsed) usedCount++;
+                
+                const promoItem = document.createElement('div');
+                promoItem.className = `promo-item ${isUsed ? 'promo-used' : ''}`;
+                promoItem.innerHTML = `
+                    <div>
+                        <span class="promo-code">${code}</span>
+                        <div style="font-size: 0.8em; color: #a0aec0;">${data.name}</div>
+                    </div>
+                    <div class="promo-value">${formatNumber(data.value)} очков</div>
+                `;
+                
+                promoListElement.appendChild(promoItem);
+            }
+            
+            // Обновляем заголовок
+            document.querySelector('.promo-section h3').textContent = 
+                `🌟 ${promoCount} ПРОМОКОДОВ (${usedCount} использовано)`;
+        }
+        
+        // Переключение видимости списка промокодов
+        function togglePromoList() {
+            promoListContainer.classList.toggle('active');
+            const button = document.querySelector('.promo-toggle');
+            if (promoListContainer.classList.contains('active')) {
+                button.textContent = '📜 СКРЫТЬ ПРОМОКОДЫ';
+                updatePromoList();
+            } else {
+                button.textContent = '📜 ПОКАЗАТЬ ВСЕ ПРОМОКОДЫ';
+            }
+        }
+        
+        // Инициализация магазина
+        function initShop() {
+            for (const category in upgrades) {
+                const container = document.getElementById(`${category}-upgrades`);
+                if (container) {
+                    container.innerHTML = '';
+                    upgrades[category].forEach(upgrade => {
+                        container.appendChild(createUpgradeCard(upgrade));
+                    });
+                }
+            }
+        }
+        
+        // Создание карточки улучшения
+        function createUpgradeCard(upgrade) {
+            const card = document.createElement('div');
+            card.className = `upgrade-card ${upgrade.rarity}`;
+            card.id = `upgrade-${upgrade.id}`;
+            
+            const isMax = upgrade.level >= upgrade.maxLevel;
+            const cost = upgrade.cost * Math.pow(upgrade.rarity === 'infinity' ? 10 : 100, upgrade.level) * prestigeBonus;
+            const canAfford = score >= cost;
+            const isBought = upgrade.level > 0;
+            
+            card.innerHTML = `
+                <div class="upgrade-header">
+                    <div class="upgrade-name">${upgrade.name}</div>
+                    <div class="upgrade-rarity rarity-${upgrade.rarity}">
+                        ${upgrade.rarity.toUpperCase()}
+                    </div>
+                </div>
+                <div class="upgrade-description">${upgrade.description}</div>
+                <div class="upgrade-stats">
+                    <div class="upgrade-cost">${!isFinite(cost) ? '∞' : formatNumber(cost)}</div>
+                    <div class="upgrade-power">+${formatNumber(upgrade.value)}</div>
+                </div>
+                <div class="upgrade-footer">
+                    <div class="upgrade-level">${upgrade.level}/${upgrade.maxLevel}</div>
+                    <button class="buy-button ${isBought ? 'owned' : ''} ${isMax ? 'max' : ''}" 
+                            onclick="buyUpgrade('${upgrade.id}')"
+                            ${isMax || !canAfford ? 'disabled' : ''}>
+                        ${isMax ? 'МАКС' : (isBought ? 'УЛУЧШИТЬ' : 'КУПИТЬ')}
+                    </button>
+                </div>
+            `;
+            
+            return card;
+        }
+        
+        // Покупка улучшения
+        function buyUpgrade(upgradeId) {
+            let upgrade = null;
+            let category = null;
+            
+            for (const cat in upgrades) {
+                const found = upgrades[cat].find(u => u.id === upgradeId);
+                if (found) {
+                    upgrade = found;
+                    category = cat;
+                    break;
+                }
+            }
+            
+            if (!upgrade) return;
+            
+            const cost = upgrade.cost * Math.pow(upgrade.rarity === 'infinity' ? 10 : 100, upgrade.level) * prestigeBonus;
+            
+            if (score >= cost && upgrade.level < upgrade.maxLevel) {
+                score -= cost;
+                upgrade.level++;
+                
+                applyUpgradeEffect(upgrade);
+                
+                updateDisplay();
+                updateShop();
+                saveGame();
+                
+                if (category === 'ultimate' || category === 'eternal' || category === 'infinity') {
+                    showNotification(`🌌 ПРИОБРЕТЕНО: ${upgrade.name}!`, 'ultimate');
+                } else {
+                    showNotification(`✅ Куплено: ${upgrade.name} (ур. ${upgrade.level})`);
+                }
+            }
+        }
+        
+        // Применение эффекта улучшения
+        function applyUpgradeEffect(upgrade) {
+            switch (upgrade.type) {
+                case 'click':
+                    baseClickValue += upgrade.value;
+                    break;
+                case 'cps':
+                    cps += upgrade.value;
+                    break;
+                case 'multiplier':
+                    multiplier += upgrade.value;
+                    break;
+                case 'perClick':
+                    perClickPower += upgrade.value;
+                    break;
+                case 'percentage':
+                    break;
+                case 'exponential':
+                    startExponentialGrowth(upgrade.value);
+                    break;
+                case 'universe':
+                    createUniverses(upgrade.value);
+                    break;
+                case 'infinity_loop':
+                    startInfinityLoop();
+                    break;
+                case 'first_cause':
+                    becomeFirstCause();
+                    break;
+                case 'transfinite':
+                    achieveTransfinity();
+                    break;
+                case 'absolute_infinity':
+                    achieveAbsoluteInfinity();
+                    break;
+                case 'omega_point':
+                    reachOmegaPoint();
+                    break;
+                case 'incomprehensible':
+                    becomeIncomprehensible();
+                    break;
+                case 'true_infinity':
+                    achieveTrueInfinity();
+                    break;
+            }
+        }
+        
+        // Особые способности
+        function startExponentialGrowth(factor) {
+            setInterval(() => {
+                baseClickValue *= factor;
+                cps *= factor;
+                multiplier *= factor;
+                perClickPower *= factor;
+                updateDisplay();
+                if (Math.random() < 0.05) {
+                    showNotification(`⚡ Экспоненциальный рост x${factor}!`, 'ultimate');
+                }
+            }, 1000);
+        }
+        
+        function createUniverses(amount) {
+            setInterval(() => {
+                score += amount * baseClickValue;
+                cps += amount / 1000;
+                showNotification(`🌌 Рождена вселенная! +${formatNumber(amount)}`, 'ultimate');
+                updateDisplay();
+            }, 3000);
+        }
+        
+        function startInfinityLoop() {
+            showNotification(`🌀 Запущен бесконечный цикл!`, 'ultimate');
+            setInterval(() => {
+                score = Math.pow(score, 1.0001);
+                baseClickValue = Math.pow(baseClickValue, 1.00005);
+                cps = Math.pow(cps, 1.00005);
+                updateDisplay();
+            }, 100);
+        }
+        
+        function becomeFirstCause() {
+            showNotification(`✨ Вы стали Первопричиной!`, 'ultimate');
+            document.body.style.animation = 'ultimateGradient 2s ease infinite';
+            setInterval(() => {
+                score += score * 0.1;
+                updateDisplay();
+            }, 100);
+        }
+        
+        function achieveTransfinity() {
+            showNotification(`💫 Достигнута трансфинитность!`, 'ultimate');
+            baseClickValue = Math.pow(baseClickValue, 1.1);
+            cps = Math.pow(cps, 1.1);
+            multiplier = Math.pow(multiplier, 1.05);
+        }
+        
+        function achieveAbsoluteInfinity() {
+            showNotification(`∞ АБСОЛЮТНАЯ БЕСКОНЕЧНОСТЬ!`, 'ultimate');
+            score = Infinity;
+            baseClickValue = Infinity;
+            cps = Infinity;
+            multiplier = Infinity;
+            perClickPower = Infinity;
+        }
+        
+        function reachOmegaPoint() {
+            showNotification(`Ω ДОСТИГНУТА ОМЕГА-ТОЧКА!`, 'ultimate');
+            const omegaEffect = setInterval(() => {
+                score = Math.exp(score);
+                updateDisplay();
+            }, 50);
+        }
+        
+        function becomeIncomprehensible() {
+            showNotification(`💀 СТАЛИ НЕПОСТИЖИМЫМ!`, 'ultimate');
+            clickButton.style.animation = 'ultimateGradient 0.5s ease infinite';
+            setInterval(() => {
+                score += Math.random() * score;
+                updateDisplay();
+            }, 10);
+        }
+        
+        function achieveTrueInfinity() {
+            showNotification(`♾️ ИСТИННАЯ БЕСКОНЕЧНОСТЬ!`, 'ultimate');
+            for (let i = 0; i < 1000; i++) {
+                setTimeout(() => {
+                    const infinity = document.createElement('div');
+                    infinity.textContent = '∞';
+                    infinity.style.position = 'fixed';
+                    infinity.style.left = `${Math.random() * 100}vw`;
+                    infinity.style.top = `${Math.random() * 100}vh`;
+                    infinity.style.fontSize = `${Math.random() * 100 + 20}px`;
+                    infinity.style.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                    infinity.style.zIndex = '9999';
+                    infinity.style.pointerEvents = 'none';
+                    infinity.style.opacity = '0.7';
+                    document.body.appendChild(infinity);
+                    
+                    infinity.animate([
+                        { transform: 'scale(0) rotate(0deg)', opacity: 1 },
+                        { transform: `scale(${Math.random() * 5 + 1}) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: 3000 + Math.random() * 7000,
+                        easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                    });
+                    
+                    setTimeout(() => infinity.remove(), 10000);
+                }, i * 10);
+            }
+        }
+        
+        // Обновление магазина
+        function updateShop() {
+            for (const category in upgrades) {
+                const container = document.getElementById(`${category}-upgrades`);
+                if (container) {
+                    const cards = container.querySelectorAll('.upgrade-card');
+                    cards.forEach(card => {
+                        const upgradeId = card.id.replace('upgrade-', '');
+                        const upgrade = Object.values(upgrades).flat().find(u => u.id === upgradeId);
+                        if (upgrade) {
+                            const newCard = createUpgradeCard(upgrade);
+                            card.parentNode.replaceChild(newCard, card);
+                        }
+                    });
+                }
+            }
+        }
+        
+        // Переключение вкладок
+        function switchTab(tabName) {
+            document.querySelectorAll('.shop-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('.shop-tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+        }
+        
+        // Основной клик
+        clickButton.addEventListener('click', () => {
+            let clickValue = (baseClickValue + perClickPower) * (multiplier * temporaryMultiplier) * prestigeBonus;
+            
+            const percentageUpgrade = upgrades.ultimate?.find(u => u.id === 'ult1' && u.level > 0);
+            if (percentageUpgrade) {
+                clickValue += score * percentageUpgrade.value;
+            }
+            
+            const criticalChance = 0.05 + (prestigeLevel * 0.005);
+            if (Math.random() < criticalChance) {
+                const critical = 2 + Math.random() * prestigeLevel * 5;
+                clickValue *= critical;
+                showNotification(`💥 КРИТИЧЕСКИЙ УДАР x${critical.toFixed(1)}!`);
+            }
+            
+            score += clickValue;
+            totalClicks++;
+            
+            updateDisplay();
+            
+            createClickEffect(event.clientX, event.clientY, Math.floor(clickValue));
+        });
+        
+        // Создание эффекта клика
+        function createClickEffect(x, y, value) {
+            const effect = document.createElement('div');
+            effect.textContent = '+' + formatNumber(value);
+            effect.style.position = 'fixed';
+            effect.style.left = (x - 50) + 'px';
+            effect.style.top = (y - 70) + 'px';
+            effect.style.color = '#ff6b6b';
+            effect.style.fontSize = '2em';
+            effect.style.fontWeight = 'bold';
+            effect.style.pointerEvents = 'none';
+            effect.style.zIndex = '10000';
+            effect.style.textShadow = '3px 3px 10px rgba(0,0,0,1)';
+            document.body.appendChild(effect);
+            
+            effect.animate([
+                { transform: 'translateY(0) scale(1)', opacity: 1 },
+                { transform: 'translateY(-200px) scale(3)', opacity: 0 }
+            ], {
+                duration: 2500,
+                easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)'
+            });
+            
+            setTimeout(() => effect.remove(), 2500);
+        }
+        
+        // Автокликер
+        setInterval(() => {
+            const totalCpsValue = cps * prestigeBonus;
+            const perSecond = totalCpsValue * (baseClickValue + perClickPower) * (multiplier * temporaryMultiplier);
+            score += perSecond;
+            updateDisplay();
+        }, 1000);
+        
+        // Активация промокода
+        function activatePromoCode() {
+            const code = document.getElementById('promoCode').value.trim().toUpperCase();
+            
+            if (!code) {
+                showNotification('Введите промокод!');
+                return;
+            }
+            
+            if (usedPromoCodes.includes(code)) {
+                showNotification('Промокод уже использован!');
+                return;
+            }
+            
+            const promo = promoCodes[code];
+            
+            if (!promo) {
+                showNotification('Неверный промокод!');
+                return;
+            }
+            
+            // Применяем промокод
+            const bonus = promo.value * prestigeBonus;
+            score += bonus;
+            showNotification(`🎁 Активирован промокод ${code}! +${formatNumber(bonus)} очков!`, 
+                           bonus >= 1e30 ? 'ultimate' : 'normal');
+            
+            // Отмечаем как использованный
+            usedPromoCodes.push(code);
+            
+            // Очищаем поле ввода
+            document.getElementById('promoCode').value = '';
+            
+            updateDisplay();
+            updatePromoList();
+            saveGame();
+        }
+        
+        // Престиж
+        function prestige() {
+            const requirement = 1e21 * Math.pow(1000, prestigeLevel);
+            
+            if (score >= requirement) {
+                prestigeLevel++;
+                prestigeBonus *= 10;
+                
+                // Сбрасываем прогресс
+                score = 0;
+                baseClickValue = 1;
+                cps = 0;
+                multiplier = 1;
+                perClickPower = 0;
+                totalClicks = 0;
+                
+                // Сбрасываем ВСЕ улучшения
+                for (const category in upgrades) {
+                    upgrades[category].forEach(upgrade => {
+                        upgrade.level = 0;
+                    });
+                }
+                
+                // Сбрасываем промокоды
+                usedPromoCodes = [];
+                for (const code in promoCodes) {
+                    promoCodes[code].used = false;
+                }
+                
+                showNotification(`🌀 ВЕЧНЫЙ ПРЕСТИЖ ${prestigeLevel}! Все показатели x10!`, 'ultimate');
+                updateDisplay();
+                updatePromoList();
+                initShop();
+                saveGame();
+            }
+        }
+        
+        // Обновление отображения
+        function updateDisplay() {
+            updateStage();
+            
+            scoreElement.textContent = formatNumber(score);
+            clickPowerElement.textContent = formatNumber((baseClickValue + perClickPower) * (multiplier * temporaryMultiplier) * prestigeBonus);
+            
+            cpsElement.textContent = formatNumber(cps * prestigeBonus);
+            multiplierElement.textContent = (multiplier * temporaryMultiplier * prestigeBonus).toFixed(2) + 'x';
+            perClickElement.textContent = formatNumber(perClickPower);
+            
+            // Обновление кнопки престижа
+            const requirement = 1e21 * Math.pow(1000, prestigeLevel);
+            prestigeRequirement.textContent = formatNumber(requirement);
+            prestigeBonusElement.textContent = 'x' + (prestigeBonus * 10);
+            prestigeLevelElement.textContent = prestigeLevel;
+            prestigeButton.disabled = score < requirement;
+            prestigeButton.textContent = `ВЕЧНЫЙ ПРЕСТИЖ (${prestigeLevel})`;
+            
+            updateShop();
+        }
+        
+        // Сохранение игры
+        function saveGame() {
+            const gameData = {
+                score,
+                totalClicks,
+                multiplier,
+                cps,
+                time,
+                prestigeLevel,
+                prestigeBonus,
+                baseClickValue,
+                perClickPower,
+                usedPromoCodes,
+                temporaryMultiplier,
+                temporaryMultiplierEndTime,
+                upgrades: {}
+            };
+            
+            for (const category in upgrades) {
+                gameData.upgrades[category] = upgrades[category].map(u => ({
+                    id: u.id,
+                    level: u.level
+                }));
+            }
+            
+            localStorage.setItem('eternalClickerSave', JSON.stringify(gameData));
+        }
+        
+        // Загрузка игры
+        function loadGame() {
+            const saved = localStorage.getItem('eternalClickerSave');
+            if (saved) {
+                try {
+                    const gameData = JSON.parse(saved);
+                    
+                    score = gameData.score || 0;
+                    totalClicks = gameData.totalClicks || 0;
+                    multiplier = gameData.multiplier || 1;
+                    cps = gameData.cps || 0;
+                    time = gameData.time || 0;
+                    prestigeLevel = gameData.prestigeLevel || 0;
+                    prestigeBonus = gameData.prestigeBonus || 1;
+                    baseClickValue = gameData.baseClickValue || 1;
+                    perClickPower = gameData.perClickPower || 0;
+                    usedPromoCodes = gameData.usedPromoCodes || [];
+                    temporaryMultiplier = gameData.temporaryMultiplier || 1;
+                    temporaryMultiplierEndTime = gameData.temporaryMultiplierEndTime || 0;
+                    
+                    if (gameData.upgrades) {
+                        for (const category in gameData.upgrades) {
+                            if (upgrades[category]) {
+                                gameData.upgrades[category].forEach(savedUpgrade => {
+                                    const upgrade = upgrades[category].find(u => u.id === savedUpgrade.id);
+                                    if (upgrade) {
+                                        upgrade.level = savedUpgrade.level;
+                                        for (let i = 0; i < savedUpgrade.level; i++) {
+                                            applyUpgradeEffect(upgrade);
+                                        }
+                                    }
+                                });
+                            }
+                        }
+                    }
+                    
+                    updateDisplay();
+                    updatePromoList();
+                    initShop();
+                    showNotification('🌌 Вечный кликер загружен!', 'ultimate');
+                    
+                } catch (e) {
+                    console.error('Ошибка загрузки:', e);
+                    initShop();
+                }
+            } else {
+                initShop();
+                updatePromoList();
+            }
+        }
+        
+        // Таймер
+        setInterval(() => {
+            time++;
+            
+            if (temporaryMultiplier > 1 && time >= temporaryMultiplierEndTime) {
+                temporaryMultiplier = 1;
+                showNotification('⏰ Временный множитель закончился');
+            }
+            
+            if (time % 120 === 0) {
+                saveGame();
+            }
+            
+            if (time % 60 === 0 && Math.random() < 0.3) {
+                const events = [
+                    { text: '🌠 Пролёт кометы!', bonus: score * 0.05 },
+                    { text: '⚡ Энергетический всплеск!', bonus: cps * 1000 },
+                    { text: '💎 Найден космический артефакт!', bonus: 1e15 * Math.pow(10, prestigeLevel) },
+                    { text: '🌀 Квантовая флуктуация!', bonus: Math.random() > 0.5 ? score * 0.1 : -score * 0.05 }
+                ];
+                
+                const event = events[Math.floor(Math.random() * events.length)];
+                score += event.bonus;
+                showNotification(event.text + (event.bonus > 0 ? ' +' : ' ') + formatNumber(event.bonus));
+                updateDisplay();
+            }
+        }, 1000);
+        
+        // Автосохранение каждые 5 минут
+        setInterval(saveGame, 300000);
+        
+        // Загрузка при старте
+        window.addEventListener('load', loadGame);
+        
+        // Сохранение при закрытии
+        window.addEventListener('beforeunload', saveGame);
+        
+        // Активация промокода по Enter
+        document.getElementById('promoCode').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') activatePromoCode();
+        });
+    </script>
+</body>
+</html>
